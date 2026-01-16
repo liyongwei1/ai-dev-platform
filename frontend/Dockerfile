@@ -8,9 +8,6 @@ RUN npm config set registry https://registry.npmmirror.com
 # 复制 package.json
 COPY package.json package-lock.json* ./
 
-# 复制本地缓存的 node_modules
-COPY node_modules ./node_modules
-
 # 挂载 npm cache
 RUN --mount=type=cache,target=/root/.npm \
     npm install
