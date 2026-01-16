@@ -1,7 +1,5 @@
-version: "3.9"
-
 services:
-  api:
+  backend:
     build: ./backend
     ports:
       - "8000:8000"
@@ -32,6 +30,6 @@ services:
     image: mongo:6
     volumes:
       - ./data/mongo:/data/db
-      - ./scripts/mongo-init.js:/docker-entrypoint-initdb.d/init.js
+      - ./scripts/mogo-init.js:/docker-entrypoint-initdb.d/init.js
     ports:
       - "27017:27017"
