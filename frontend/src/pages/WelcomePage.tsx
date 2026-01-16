@@ -14,7 +14,17 @@ function WelcomePage() {
   return (
     <div className="welcome-container">
       <header className="welcome-header">
-        <h1>AI Dev Platform</h1>
+        <div className="header-left">
+          <h1>AI Dev Platform</h1>
+          <nav className="main-nav">
+            <button
+              onClick={() => navigate('/documents')}
+              className="nav-button"
+            >
+              需求文档
+            </button>
+          </nav>
+        </div>
         <div className="user-info">
           <span>欢迎, {user?.username}</span>
           <button onClick={handleLogout} className="logout-button">
@@ -29,6 +39,14 @@ function WelcomePage() {
           {user?.email && (
             <p className="user-email">邮箱: {user.email}</p>
           )}
+          <div className="menu-actions">
+            <button
+              onClick={() => navigate('/documents')}
+              className="menu-button"
+            >
+              需求文档
+            </button>
+          </div>
         </div>
       </main>
     </div>

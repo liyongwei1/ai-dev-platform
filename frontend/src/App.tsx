@@ -1,6 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import LoginPage from './pages/LoginPage'
 import WelcomePage from './pages/WelcomePage'
+import DocumentsPage from './pages/DocumentsPage'
+import DocumentDetailPage from './pages/DocumentDetailPage'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
@@ -17,6 +19,22 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <WelcomePage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/documents"
+        element={
+          <PrivateRoute>
+            <DocumentsPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/documents/:documentId"
+        element={
+          <PrivateRoute>
+            <DocumentDetailPage />
           </PrivateRoute>
         }
       />
